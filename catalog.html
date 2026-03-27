@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalog — The Molecule Atlas</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">The Molecule Atlas</a>
+  <div class="nav-links">
+    <a class="nav-link" href="catalog.html">Catalog</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-cta" href="catalog.html">Explore →</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="catalog-header">
+    <h1 class="catalog-title">Catalog</h1>
+    <p class="catalog-subtitle">Every molecule has a story. We're telling them one at a time.</p>
+  </div>
+
+  <div class="catalog-filters">
+    <button class="filter-chip active" onclick="filterCatalog(this,'all')">All</button>
+    <button class="filter-chip" onclick="filterCatalog(this,'stimulant')">Stimulants</button>
+    <button class="filter-chip" onclick="filterCatalog(this,'pharmaceutical')">Pharmaceuticals</button>
+    <button class="filter-chip" onclick="filterCatalog(this,'sensory')">Sensory</button>
+    <button class="filter-chip" onclick="filterCatalog(this,'neuroscience')">Neuroscience</button>
+    <button class="filter-chip" onclick="filterCatalog(this,'nature')">Nature</button>
+  </div>
+
+  <div class="catalog-grid">
+    <a class="catalog-card" data-cat="stimulant" href="caffeine.html">
+      <p class="mol-card-formula" style="margin-bottom:6px">C₈H₁₀N₄O₂</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:8px">Caffeine</h2>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:16px">The world's most consumed psychoactive substance — and it doesn't actually give you energy.</p>
+      <span class="mol-card-tag">Stimulant</span>
+    </a>
+    <a class="catalog-card" data-cat="pharmaceutical" href="ibuprofen.html">
+      <p class="mol-card-formula" style="margin-bottom:6px">C₁₃H₁₈O₂</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:8px">Ibuprofen</h2>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:16px">The painkiller in your medicine cabinet — how a simple molecule silences inflammation.</p>
+      <span class="mol-card-tag">Pharmaceutical</span>
+    </a>
+    <div class="catalog-card coming-soon" data-cat="neuroscience">
+      <span class="cs-badge">Soon</span>
+      <p class="mol-card-formula" style="margin-bottom:6px">C₈H₁₁NO₂</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:8px">Dopamine</h2>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:16px">The reward molecule behind motivation, addiction, and your phone.</p>
+      <span class="mol-card-tag">Neuroscience</span>
+    </div>
+    <div class="catalog-card coming-soon" data-cat="sensory nature">
+      <span class="cs-badge">Soon</span>
+      <p class="mol-card-formula" style="margin-bottom:6px">C₁₀H₁₆</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:8px">Limonene</h2>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:16px">The molecule behind the smell of lemons, oranges, and pine forests.</p>
+      <span class="mol-card-tag">Sensory</span>
+    </div>
+    <div class="catalog-card coming-soon" data-cat="neuroscience">
+      <span class="cs-badge">Soon</span>
+      <p class="mol-card-formula" style="margin-bottom:6px">C₁₁H₁₅NO₂</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:8px">Serotonin</h2>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:16px">Not just a happiness molecule. Its real role is more surprising.</p>
+      <span class="mol-card-tag">Neuroscience</span>
+    </div>
+    <div class="catalog-card coming-soon" data-cat="pharmaceutical">
+      <span class="cs-badge">Soon</span>
+      <p class="mol-card-formula" style="margin-bottom:6px">C₁₆H₁₉N₃O₅S</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:8px">Penicillin</h2>
+      <p style="font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:16px">The antibiotic that changed medicine — and tricks bacteria into destroying themselves.</p>
+      <span class="mol-card-tag">Pharmaceutical</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterCatalog(el, cat) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.catalog-card').forEach(card => {
+    const cardCat = card.dataset.cat || '';
+    card.style.display = (cat === 'all' || cardCat.includes(cat)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
